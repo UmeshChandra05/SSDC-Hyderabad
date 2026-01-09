@@ -1,0 +1,442 @@
+---
+/**
+ * Undergraduate Programs Page - Modern Redesign
+ * Features: Hero, program categories, course cards, why choose section
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const programs = [
+  {
+    category: "Management Studies",
+    description: "Shape your leadership journey",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>`,
+    courses: [
+      { name: "Bachelor of Business Administration (BBA)", link: `${base}business-administration/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BBA.png', base) },
+      { name: "BBA – Business Analytics", link: `${base}business-administration/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BBA.png', base) }
+    ]
+  },
+  {
+    category: "Science & Technology",
+    description: "Innovate for the future",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+    courses: [
+      { name: "B.Sc (AI & ML) - Artificial Intelligence & Machine Learning", link: `${base}artificialintelligence-machine-learning/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BSC.png', base) },
+      { name: "Bachelor of Computer Applications (BCA)", link: `${base}artificialintelligence-machine-learning/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BSC.png', base) }
+    ]
+  },
+  {
+    category: "Commerce & Analytics",
+    description: "Master the world of business",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+    courses: [
+      { name: "B.Com – Business Analytics", link: `${base}bachelor-of-commerce-business-analytics/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BCOM.png', base) },
+      { name: "B.Com – Computer Applications", link: `${base}bachelor-of-commerce-business-analytics/`, duration: "3 Years", image: getImageUrl('images/hero/SSDCH-BCOM.png', base) }
+    ]
+  }
+];
+
+const whyChoose = [
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`, 
+    title: "Osmania University", 
+    desc: "Affiliated & Recognized" 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`, 
+    title: "Expert Faculty", 
+    desc: "Industry Experienced" 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/></svg>`, 
+    title: "100% Placement", 
+    desc: "Assistance Guaranteed" 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`, 
+    title: "Modern Campus", 
+    desc: "State-of-the-art Facilities" 
+  }
+];
+---
+
+<NewBaseLayout 
+  title="Undergraduate Programmes | SSDCH"
+  description="Explore UG programmes at SSDCH - BBA, B.Sc Data Science, B.Sc AI & ML, B.Com Business Analytics. Quality education affiliated to Osmania University."
+>
+  <PageHero 
+    title="Undergraduate Programs"
+    subtitle="Explore our industry-aligned programs designed to shape future leaders"
+    breadcrumbs={[
+      { label: "Home", href: base },
+      { label: "Programs", href: "#" }
+    ]}
+    backgroundImage={getImageUrl('images/campus/building-1.jpg', base)}
+  />
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        {whyChoose.map((item, index) => (
+          <div class="stat-card" data-aos="fade-up" data-aos-delay={index * 100}>
+            <div class="stat-icon" set:html={item.icon}></div>
+            <h3 class="stat-title">{item.title}</h3>
+            <p class="stat-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section class="programs-section section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Our Programs</span>
+        </span>
+        <h2 class="section-title">Choose Your Path to Success</h2>
+        <p class="section-subtitle">Discover our comprehensive range of undergraduate programs, each designed to provide you with the skills and knowledge needed to excel in your chosen field.</p>
+      </div>
+
+      <div class="programs-list">
+        {programs.map((category, idx) => (
+          <div class="program-category" data-aos="fade-up" data-aos-delay={idx * 100}>
+            <!-- Category Header -->
+            <div class="category-header">
+              <div class="category-icon" set:html={category.icon}></div>
+              <div class="category-info">
+                <h3>{category.category}</h3>
+                <p>{category.description}</p>
+              </div>
+              <div class="category-count">{category.courses.length} Programs</div>
+            </div>
+
+            <!-- Course Cards -->
+            <div class="courses-grid">
+              {category.courses.map((course, courseIdx) => (
+                <a href={course.link} class="course-card" data-aos="fade-up" data-aos-delay={(idx * 100) + (courseIdx * 50)}>
+                  <div class="course-image">
+                    <img src={course.image} alt={course.name} />
+                  </div>
+                  <div class="course-content">
+                    <div class="course-tags">
+                      <span class="tag tag-primary">{course.duration}</span>
+                      <span class="tag tag-secondary">Full Time</span>
+                    </div>
+                    <h4 class="course-name">{course.name}</h4>
+                    <div class="course-link">
+                      <span>Learn More</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Admissions are now open for 2025. Take the first step towards your dream career.</p>
+        <div class="cta-actions">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Apply Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href={`${base}contact-us/`} class="btn btn-outline-light">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Stats Section */
+  .stats-section {
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 40px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1024px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .stat-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: white;
+  }
+
+  .stat-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+
+  .stat-desc {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+  }
+
+  /* Programs Section */
+  .programs-section {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 16px 0 12px;
+  }
+
+  .section-subtitle {
+    font-size: 1.0625rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  .programs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .program-category {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .category-header {
+    padding: 28px 32px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .category-header {
+      flex-wrap: wrap;
+      padding: 24px;
+    }
+  }
+
+  .category-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .category-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .category-info p {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .category-count {
+    margin-left: auto;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+  }
+
+  @media (max-width: 640px) {
+    .category-count {
+      margin-left: 0;
+      margin-top: 12px;
+    }
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .courses-grid {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+  }
+
+  .course-card {
+    display: block;
+    background: var(--gray-50);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .course-image {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--gray-100) 0%, white 100%);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .course-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .course-card:hover .course-image img {
+    transform: scale(1.05);
+  }
+
+  .course-content {
+    padding: 24px;
+    background: white;
+  }
+
+  .course-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .tag-primary {
+    background: rgba(var(--primary-rgb, 30, 58, 95), 0.1);
+    color: var(--primary);
+  }
+
+  .tag-secondary {
+    background: rgba(var(--secondary-rgb, 247, 148, 29), 0.1);
+    color: var(--secondary);
+  }
+
+  .course-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    transition: color 0.3s ease;
+  }
+
+  .course-card:hover .course-name {
+    color: var(--primary);
+  }
+
+  .course-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .course-link svg {
+    transition: transform 0.3s ease;
+  }
+
+  .course-card:hover .course-link svg {
+    transform: translateX(4px);
+  }
+</style>
+

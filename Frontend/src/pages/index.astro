@@ -1,0 +1,49 @@
+---
+/**
+ * Homepage - Siva Sivani Degree College Hyderabad
+ * A modern, animated landing page showcasing SSDCH
+ */
+
+// Layout
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+
+// New Section Components
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Programs from '../components/sections/Programs.astro';
+import WhyChoose from '../components/sections/WhyChoose.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Partners from '../components/sections/Partners.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import CTA from '../components/sections/CTA.astro';
+---
+
+<NewBaseLayout 
+  title="Siva Sivani Degree College Hyderabad | SSDCH - A Premier Educational Institution"
+  description="SSDCH combines academic rigour with practical learning. Affiliated to Osmania University, offering BBA, B.Sc AI & ML, and B.Com Business Analytics programmes. 30+ years of excellence in education."
+>
+  <!-- Hero Section - Full Screen with Particles -->
+  <Hero />
+  
+  <!-- About Section - Split Layout -->
+  <About />
+  
+  <!-- Programs Section - Bento Grid Cards -->
+  <Programs />
+  
+  <!-- Why Choose Section - Features Grid -->
+  <WhyChoose />
+  
+  <!-- Gallery Section - Campus Life Grid -->
+  <Gallery />
+  
+  <!-- Testimonials Section - Student Reviews -->
+  <Testimonials />
+  
+  <!-- Partners Section - Recruiters Carousel -->
+  <Partners />
+  
+  <!-- CTA Section - Final Call to Action -->
+  <CTA />
+</NewBaseLayout>
+

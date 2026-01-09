@@ -1,0 +1,247 @@
+---
+/**
+ * Vice President Message Page - Modern Redesign
+ * Features: Hero, letter-style profile card, elegant typography
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<NewBaseLayout title="Vice President Message - SSDCH" description="Message from Dr. Sailesh Sampathy, Vice President & Dy. Chief Executive of Siva Sivani Group of Institutions">
+  <PageHero 
+    title="Vice President Message" 
+    subtitle="Words of guidance and encouragement for aspiring students"
+    breadcrumbs={[
+      { label: 'Home', href: base },
+      { label: 'Vice President Message' }
+    ]} 
+    backgroundImage="images/campus/building-1.jpg"
+  />
+
+  <!-- Profile Card Section -->
+  <section class="profile-card-section">
+    <div class="container">
+      <div class="profile-card" data-aos="fade-up">
+        <div class="profile-image-wrapper">
+          <img 
+            src={getImageUrl('images/management/vice-president.png', base)} 
+            alt="Dr. Sailesh Sampathy - Vice President"
+            class="profile-image"
+          />
+        </div>
+        <div class="profile-info">
+          <h2 class="profile-name">Dr. Sailesh Sampathy</h2>
+          <p class="profile-title">Vice President & Dy. Chief Executive</p>
+          <p class="profile-org">Siva Sivani Group of Institutions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Content Section -->
+  <section class="message-section section">
+    <div class="container">
+      <div class="message-content" data-aos="fade-up">
+        <div class="letter-header">
+          <span class="section-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Vice President's Message</span>
+          </span>
+        </div>
+
+        <div class="letter-body">
+          <p class="greeting">Dear Prospective stakeholder of the colossus called Siva Sivani,</p>
+
+          <p>I congratulate you upon your decision of exploring the possibility of pursuing your undergraduate studies from Siva Sivani Degree College, Hyderabad (SSDCH). I promise you an exciting and a learning filled time at SSDCH. With a rich experience of successfully running educational institutions which are a class apart, we will ensure that you will spend your time efficiently in preparing for a handsomely successful career and a life with the least possible hurdles.</p>
+
+          <p>The Siva Sivani Group of Institutions, to which SSDCH belongs to has been running Siva Sivani Institute of Management, the first non-government, non-University, AICTE approved, standalone B School in the State with national accreditations by NAAC and NBA and International accreditation from SAQS.</p>
+
+          <p>The Siva Sivani Degree College located on the Kompally campus is accredited by NAAC and has been conferred with an autonomous status by the UGC.</p>
+
+          <p>The Siva Sivani Junior College and Siva Sivani's SPS High School also located on the campus at Kompally have been setting benchmarks each year for the quality of education being imparted.</p>
+
+          <p>Students at SSDCH, like the students of SSDC, Kompally will have a load of activities aimed at imparting and developing various skills required for a smooth and speedy progression in the chosen careers and lives of its students in addition to efficiently delivering the academic content mandated by the Osmania University for each undergraduate course.</p>
+
+          <p>I look forward to welcoming you at SSDCH.</p>
+
+          <div class="signature">
+            <p class="signature-name">Dr. Sailesh Sampathy</p>
+            <p class="signature-title">Vice President & Dy. Chief Executive</p>
+            <p class="signature-org">S.P.Sampathy's Siva Sivani Group of Institutions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Ready to Begin Your Journey?</h2>
+        <p>Take the first step towards a successful career with SSDCH.</p>
+        <div class="cta-actions">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Apply Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href={`${base}contact-us/`} class="btn btn-outline-light">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Profile Card Section */
+  .profile-card-section {
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 20px;
+  }
+
+  .profile-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .profile-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 32px 24px;
+      gap: 24px;
+    }
+  }
+
+  .profile-image-wrapper {
+    flex-shrink: 0;
+  }
+
+  .profile-image {
+    width: 140px;
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 16px;
+    border: 4px solid var(--secondary);
+  }
+
+  .profile-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .profile-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 4px;
+  }
+
+  .profile-org {
+    font-size: 0.9375rem;
+    color: var(--gray-500);
+  }
+
+  /* Message Section */
+  .message-section {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+
+  .message-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .letter-header {
+    padding: 32px 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  }
+
+  @media (max-width: 640px) {
+    .letter-header {
+      padding: 24px;
+    }
+  }
+
+  .letter-header .section-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+
+  .letter-body {
+    padding: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .letter-body {
+      padding: 32px 24px;
+    }
+  }
+
+  .letter-body .greeting {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 24px;
+  }
+
+  .letter-body p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+
+  .signature {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 2px solid var(--gray-100);
+    text-align: right;
+  }
+
+  .signature-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px !important;
+  }
+
+  .signature-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 2px !important;
+  }
+
+  .signature-org {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-bottom: 0 !important;
+  }
+</style>
+

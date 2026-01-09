@@ -1,0 +1,737 @@
+---
+/**
+ * About Us Page - Modern Redesign
+ * Features: Hero banner, about content, milestones, management team
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const managementTeam = [
+  {
+    name: 'Smt. S. Aarathy',
+    role: 'President & Chief Executive',
+    image: getImageUrl('images/management/president.png', base),
+    description: 'Carrying forward the founder\'s vision with dedication and excellence.'
+  },
+  {
+    name: 'Dr. Sailesh Sampathy',
+    role: 'Vice President & Dy. Chief Executive',
+    image: getImageUrl('images/management/vice-president.png', base),
+    description: 'Driving innovation in education and student development.'
+  },
+  {
+    name: 'Smt. Deepika Sampathy',
+    role: 'Associate Vice President',
+    image: getImageUrl('images/management/associate-vp.png', base),
+    description: 'Fostering academic excellence and institutional growth.'
+  },
+  {
+    name: 'Smt. Sarika Raj',
+    role: 'Principal',
+    image: getImageUrl('images/management/principal.png', base),
+    description: 'Leading academic initiatives and student success programs.'
+  }
+];
+
+const milestones = [
+  { value: '30', suffix: '+', label: 'Years of Excellence' },
+  { value: '5000', suffix: '+', label: 'Alumni Network' },
+  { value: '50', suffix: '+', label: 'Recruiting Partners' },
+  { value: '100', suffix: '%', label: 'Placement Assistance' }
+];
+---
+
+<NewBaseLayout 
+  title="About Us | Siva Sivani Degree College Hyderabad"
+  description="Learn about SSDCH's history, mission, and commitment to quality education. Founded in 2025, affiliated with Osmania University."
+>
+  <!-- Page Hero -->
+  <PageHero 
+    title="About Us"
+    subtitle="Discover our legacy of excellence and commitment to shaping future leaders"
+    backgroundImage="images/campus/building-1.jpg"
+    breadcrumbs={[
+      { label: 'Home', href: base },
+      { label: 'About Us' }
+    ]}
+  />
+
+  <!-- About Section -->
+  <section class="about-section section">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Content -->
+        <div class="about-content" data-aos="fade-right">
+          <div class="section-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Our Story</span>
+          </div>
+          
+          <h2 class="section-title">About SSDC Hyderabad</h2>
+          
+          <div class="about-text">
+            <p>
+              A visionary initiative of the dynamic <strong>Sri S.P. Sampathy</strong>, Siva Sivani Degree College 
+              Hyderabad (SSDCH) was established in the year 2025, marking a significant addition to 
+              the esteemed legacy of the S.P. Sampathy's Siva Sivani Group of Institutions.
+            </p>
+            
+            <p>
+              Affiliated with <strong>Osmania University</strong>, which boasts a distinguished tradition of academic 
+              excellence, SSDCH stands as a testament to the Group's enduring commitment to quality education.
+            </p>
+            
+            <p>
+              Guided by the pioneering spirit of its founder and the continued leadership of 
+              <strong>Smt. S. Aarathy</strong>, the Co-founder, President, and Chief Executive of the Group, 
+              the institution benefits from over six decades of expertise in nurturing world-class 
+              educational establishments.
+            </p>
+            
+            <p>
+              Drawing from this rich heritage, SSDCH has been envisioned as a center of excellence in 
+              undergraduate education, upholding the Group's time-honoured values while embracing 
+              contemporary academic innovation.
+            </p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="quick-stats">
+            <div class="quick-stat">
+              <span class="stat-value">1963</span>
+              <span class="stat-label">Established</span>
+            </div>
+            <div class="quick-stat">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Decades of Excellence</span>
+            </div>
+            <div class="quick-stat">
+              <span class="stat-value">OU</span>
+              <span class="stat-label">Affiliated</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="about-image-wrapper" data-aos="fade-left">
+          <div class="about-image">
+            <img src={getImageUrl('images/about-campus.jpg', base)} alt="SSDCH Campus" loading="lazy" />
+            <div class="image-overlay"></div>
+          </div>
+          
+          <!-- Experience Badge -->
+          <div class="experience-badge">
+            <span class="years">30+</span>
+            <span class="text">Years of<br/>Excellence</span>
+          </div>
+
+          <!-- Floating Cards -->
+          <div class="float-card float-card-1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <span>Excellence in Education</span>
+          </div>
+          <div class="float-card float-card-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>CBCS Curriculum</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="vm-section section" style="background: var(--gray-50);">
+    <div class="container">
+      <div class="vm-grid">
+        <div class="vm-card" data-aos="fade-up">
+          <div class="vm-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12c0 0 4-8 10-8s10 8 10 8-4 8-10 8-10-8-10-8z"/></svg>
+          </div>
+          <h3>Our Vision</h3>
+          <p>
+            To be a premier institution of higher learning that nurtures intellectual growth, 
+            fosters innovation, and prepares students to become responsible global citizens 
+            and leaders in their chosen fields.
+          </p>
+        </div>
+        
+        <div class="vm-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="vm-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Our Mission</h3>
+          <p>
+            To provide quality education that combines academic rigour with practical learning, 
+            industry exposure, and holistic development, empowering students to excel in 
+            their careers and contribute meaningfully to society.
+          </p>
+        </div>
+        
+        <div class="vm-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="vm-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Our Values</h3>
+          <p>
+            Excellence, integrity, innovation, and inclusivity form the cornerstone of our 
+            educational philosophy, guiding every aspect of our academic and co-curricular 
+            programs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones Section -->
+  <section class="milestones-section section">
+    <div class="milestones-bg"></div>
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-badge light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Our Achievements</span>
+        </span>
+        <h2 class="section-title light">Milestones of Excellence</h2>
+        <p class="section-subtitle light">Numbers that reflect our commitment to quality education</p>
+      </div>
+      
+      <div class="milestones-grid">
+        {milestones.map((stat, index) => (
+          <div class="milestone-card" data-aos="zoom-in" data-aos-delay={index * 100}>
+            <div class="milestone-value">
+              <span class="number" data-target={stat.value}>{stat.value}</span>
+              <span class="suffix">{stat.suffix}</span>
+            </div>
+            <div class="milestone-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Management Team Section -->
+  <section class="team-section section">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Leadership</span>
+        </span>
+        <h2 class="section-title">Management Team</h2>
+        <p class="section-subtitle">Dedicated leaders guiding our institution's vision</p>
+      </div>
+      
+      <div class="team-grid">
+        {managementTeam.map((member, index) => (
+          <div class="team-card" data-aos="fade-up" data-aos-delay={index * 100}>
+            <div class="team-image">
+              <img src={member.image} alt={member.name} loading="lazy" />
+              <div class="team-overlay">
+                <div class="social-links">
+                  <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                </div>
+              </div>
+            </div>
+            <div class="team-info">
+              <h3>{member.name}</h3>
+              <p class="role">{member.role}</p>
+              <p class="desc">{member.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Founder Tribute -->
+      <div class="founder-tribute" data-aos="fade-up">
+        <div class="tribute-content">
+          <div class="tribute-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          </div>
+          <blockquote>
+            "Education is the most powerful weapon which you can use to change the world."
+          </blockquote>
+          <cite>— In memory of <strong>Late Sri S.P. Sampathy</strong>, Founder</cite>
+          <a href={`${base}tribute-to-our-founder/`} class="tribute-link">
+            <span>Read Tribute</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Section Title Variants */
+  .section-badge.light {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .section-badge.light svg {
+    color: var(--secondary);
+  }
+
+  .section-title.light {
+    color: white;
+  }
+
+  .section-subtitle.light {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .section-header {
+    max-width: 700px;
+    margin: 0 auto 60px;
+  }
+
+  /* About Section */
+  .about-section {
+    background: white;
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  @media (max-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+  }
+
+  .about-text p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+
+  .about-text strong {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .quick-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .quick-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+
+  /* About Image */
+  .about-image-wrapper {
+    position: relative;
+  }
+
+  .about-image {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.4) 0%, transparent 50%);
+  }
+
+  .experience-badge {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+    padding: 24px 32px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+  }
+
+  .experience-badge .years {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .experience-badge .text {
+    font-size: 0.8125rem;
+    opacity: 0.9;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+
+  .float-card {
+    position: absolute;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .float-card svg {
+    color: var(--secondary);
+  }
+
+  .float-card-1 {
+    top: 20px;
+    right: -20px;
+  }
+
+  .float-card-2 {
+    bottom: 60px;
+    right: -30px;
+    animation-delay: 1s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Vision/Mission Section */
+  .vm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 1024px) {
+    .vm-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vm-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+  }
+
+  .vm-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .vm-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--secondary);
+  }
+
+  .vm-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  .vm-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--gray-600);
+  }
+
+  /* Milestones Section */
+  .milestones-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    overflow: hidden;
+  }
+
+  .milestones-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 1024px) {
+    .milestones-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .milestones-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .milestone-card {
+    text-align: center;
+    padding: 40px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .milestone-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-8px);
+  }
+
+  .milestone-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .milestone-value .number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--secondary);
+    line-height: 1;
+  }
+
+  .milestone-value .suffix {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .milestone-label {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+  }
+
+  /* Team Section */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 1024px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .team-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+  }
+
+  .team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .team-image {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  .team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .team-card:hover .team-image img {
+    transform: scale(1.1);
+  }
+
+  .team-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 24px;
+  }
+
+  .team-card:hover .team-overlay {
+    opacity: 1;
+  }
+
+  .social-links a {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover {
+    background: var(--secondary);
+    color: white;
+  }
+
+  .team-info {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .team-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .team-info .role {
+    font-size: 0.875rem;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .team-info .desc {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Founder Tribute */
+  .founder-tribute {
+    margin-top: 80px;
+    padding: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 24px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tribute-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tribute-icon {
+    margin-bottom: 24px;
+    color: var(--secondary);
+  }
+
+  .founder-tribute blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    opacity: 0.95;
+  }
+
+  .founder-tribute cite {
+    font-size: 1rem;
+    opacity: 0.8;
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .founder-tribute cite strong {
+    color: var(--secondary);
+    font-weight: 600;
+  }
+
+  .tribute-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .tribute-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+  }
+</style>

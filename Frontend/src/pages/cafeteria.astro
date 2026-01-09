@@ -1,0 +1,458 @@
+---
+/**
+ * Cafeteria Page - Clean Modern Design
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const features = [
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>`,
+    title: 'Hygienic Food', 
+    desc: 'Fresh and healthy meals prepared with care' 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+    title: 'Spacious Seating', 
+    desc: 'Comfortable dining area for all' 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+    title: 'Quick Service', 
+    desc: 'Fast service during break hours' 
+  },
+  { 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`,
+    title: 'Affordable Prices', 
+    desc: 'Quality food at student-friendly prices' 
+  }
+];
+
+const highlights = [
+  'Hygienic food preparation following strict quality standards',
+  'Spacious and well-ventilated seating arrangements',
+  'Variety of vegetarian and non-vegetarian options',
+  'Affordable pricing for all students',
+  'Quick service during break hours',
+  'Clean and modern dining environment'
+];
+
+const images = [
+  { src: 'images/campus/cafeteria-1.jpg', alt: 'SSDCH Cafeteria Main Area' },
+  { src: 'images/campus/cafeteria-2.jpg', alt: 'SSDCH Cafeteria Seating' }
+];
+---
+
+<NewBaseLayout title="Cafeteria - SSDCH" description="SSDCH Cafeteria - Modern dining facilities for students and staff">
+  <PageHero 
+    title="Cafeteria"
+    subtitle="Delicious and nutritious meals in a welcoming environment"
+    breadcrumbs={[
+      { label: 'Home', href: base },
+      { label: 'Campus', href: '#' },
+      { label: 'Cafeteria' }
+    ]}
+    backgroundImage="images/campus/cafeteria-1.jpg"
+  />
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        {features.map((feature, i) => (
+          <div class="feature-card" data-aos="fade-up" data-aos-delay={i * 100}>
+            <div class="feature-icon" set:html={feature.icon}></div>
+            <h3>{feature.title}</h3>
+            <p>{feature.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text" data-aos="fade-right">
+          <span class="section-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+            Modern Cafeteria
+          </span>
+          <h2>A Place to Connect & Refresh</h2>
+          <p>
+            Siva Sivani Degree College features a magnificent cafeteria that serves as a social hub 
+            for students and staff. Our cafeteria provides a comfortable and hygienic environment 
+            where students can enjoy nutritious meals, interact with peers, and take a refreshing 
+            break from their academic activities.
+          </p>
+          <ul class="highlights-list">
+            {highlights.slice(0, 4).map((item) => (
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="about-image" data-aos="fade-left">
+          <img src={getImageUrl('images/campus/cafeteria-1.jpg', base)} alt="SSDCH Cafeteria" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Gallery
+        </span>
+        <h2>Glimpse of Our Dining Space</h2>
+      </div>
+      <div class="gallery-grid">
+        {images.map((image, i) => (
+          <div class="gallery-card" data-aos="fade-up" data-aos-delay={i * 100}>
+            <img src={getImageUrl(image.src, base)} alt={image.alt} loading="lazy" />
+            <div class="gallery-overlay">
+              <p>{image.alt}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="fade-up">
+        <h2>Experience Campus Life</h2>
+        <p>Visit our campus and enjoy our modern facilities.</p>
+        <div class="cta-buttons">
+          <a href={`${base}contact-us/`} class="btn-primary">
+            Schedule a Visit
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn-outline">
+            Apply Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(26, 33, 98, 0.1), rgba(223, 187, 0, 0.1));
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a2162;
+    margin-bottom: 16px;
+  }
+
+  /* Features Section */
+  .features-section {
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 60px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #dfbb00, #1a2162);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+  }
+
+  .feature-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a2162;
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* About Section */
+  .about-section {
+    padding: 80px 0;
+    background: #f8fafc;
+  }
+
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1a2162;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .highlights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .highlights-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    color: #333;
+  }
+
+  .highlights-list svg {
+    color: #dfbb00;
+    flex-shrink: 0;
+  }
+
+  .about-image {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+
+  /* Gallery Section */
+  .gallery-section {
+    padding: 80px 0;
+    background: white;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1a2162;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .gallery-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-card:hover img {
+    transform: scale(1.1);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .gallery-card:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-overlay p {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #1a2162 0%, #2a3a8a 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .cta-content p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 32px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: #dfbb00;
+    color: #1a2162;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #f5d000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(223, 187, 0, 0.4);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: transparent;
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-image {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-text h2 {
+      font-size: 1.75rem;
+    }
+
+    .cta-content h2 {
+      font-size: 1.75rem;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+

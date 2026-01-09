@@ -1,0 +1,249 @@
+---
+/**
+ * President's Message Page - Modern Redesign
+ * Features: Hero, letter-style profile card, elegant typography
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<NewBaseLayout title="President's Desk - SSDCH" description="Message from Smt. S. Aarathy, President & Chief Executive of Siva Sivani Group of Institutions">
+  <PageHero 
+    title="President's Desk" 
+    subtitle="A message of welcome and vision for our students"
+    breadcrumbs={[
+      { label: 'Home', href: base },
+      { label: "President's Message" }
+    ]} 
+    backgroundImage="images/campus/building-1.jpg"
+  />
+
+  <!-- Profile Card Section -->
+  <section class="profile-card-section">
+    <div class="container">
+      <div class="profile-card" data-aos="fade-up">
+        <div class="profile-image-wrapper">
+          <img 
+            src={getImageUrl('images/management/president.png', base)} 
+            alt="Smt. S. Aarathy - President & Chief Executive"
+            class="profile-image"
+          />
+        </div>
+        <div class="profile-info">
+          <h2 class="profile-name">Smt. S. Aarathy</h2>
+          <p class="profile-title">President & Chief Executive</p>
+          <p class="profile-org">Siva Sivani Group of Institutions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Content Section -->
+  <section class="message-section section">
+    <div class="container">
+      <div class="message-content" data-aos="fade-up">
+        <div class="letter-header">
+          <span class="section-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>From the President's Desk</span>
+          </span>
+        </div>
+
+        <div class="letter-body">
+          <p class="greeting">Dear prospective entrant into the Siva Sivani Family,</p>
+
+          <p>A hearty welcome to you to the Siva Sivani family, more particularly to Siva Sivani Degree College, Hyderabad (SSDCH), Raj Bhavan Road, Somajiguda.</p>
+
+          <p>Affiliated to the Osmania University, Hyderabad and a part of the 64-year-old legacy of the Siva Sivani Group of Institutions, SSDCH is fully geared up to prepare you for life, beyond your wildest imaginations.</p>
+
+          <p>Starting with a school in 1961, the Group forayed into higher education in 1992 with the inception of Siva Sivani Institute of Management (SSIM), the first AICTE approved non-University, non-Government standalone B-School in the then united State of Andhra Pradesh. Presently the Group imparts education from Nursery to Doctoral studies through Siva Sivani's SPS High School, Siva Sivani Junior College, Siva Sivani Degree College (Autonomous) and Siva Sivani Institute of Management at its Kompally Campus.</p>
+
+          <p>With thirty two years of experience in imparting higher education in general and 21 years in under graduation in particular, we are fully prepared to cater to the educational needs of each student who is a part of SSDCH in a manner that suits his/her individual ability, thereby ensuring that every student is able to acquire knowledge and gain experience that will enable each of them to brave all odds and face adversities in life more confidently.</p>
+
+          <p>We proudly state that at any institute of higher education of Siva Sivani we do not teach. We only help our students learn. Our illustrious Founder Sri S.P.Sampathy would often say "A teacher can only teach a student to read, write, speak and understand a language. Beyond that a teacher can only help a student learn." We assiduously believe in this.</p>
+
+          <p>More than six decades of our experience has also taught us, repeatedly, that to achieve anything of significance, every stake holder, be it the students, parents, administrators, faculty or anyone for that matter must be disciplined. By discipline we mean that there is a specific way and time to do things failing which nothing significant can be achieved.</p>
+
+          <p>I once again extend a warm welcome to you into SSDCH and wish wonderful learning and fun filled times ahead.</p>
+
+          <div class="signature">
+            <p class="signature-name">S. AARATHY</p>
+            <p class="signature-title">President & Chief Executive</p>
+            <p class="signature-org">S.P.Sampathy's Siva Sivani Group of Institutions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Join the Siva Sivani Family</h2>
+        <p>Begin your journey towards excellence with us today.</p>
+        <div class="cta-actions">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Apply Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href={`${base}contact-us/`} class="btn btn-outline-light">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Profile Card Section */
+  .profile-card-section {
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 20px;
+  }
+
+  .profile-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .profile-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 32px 24px;
+      gap: 24px;
+    }
+  }
+
+  .profile-image-wrapper {
+    flex-shrink: 0;
+  }
+
+  .profile-image {
+    width: 140px;
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 16px;
+    border: 4px solid var(--secondary);
+  }
+
+  .profile-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .profile-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 4px;
+  }
+
+  .profile-org {
+    font-size: 0.9375rem;
+    color: var(--gray-500);
+  }
+
+  /* Message Section */
+  .message-section {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+
+  .message-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .letter-header {
+    padding: 32px 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  }
+
+  @media (max-width: 640px) {
+    .letter-header {
+      padding: 24px;
+    }
+  }
+
+  .letter-header .section-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+
+  .letter-body {
+    padding: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .letter-body {
+      padding: 32px 24px;
+    }
+  }
+
+  .letter-body .greeting {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 24px;
+  }
+
+  .letter-body p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+
+  .signature {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 2px solid var(--gray-100);
+    text-align: right;
+  }
+
+  .signature-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px !important;
+  }
+
+  .signature-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 2px !important;
+  }
+
+  .signature-org {
+    font-size: 0.875rem;
+    color: var(--gray-500);
+    margin-bottom: 0 !important;
+  }
+</style>
+

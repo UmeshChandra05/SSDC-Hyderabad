@@ -1,0 +1,13 @@
+{
+  "name": "ssdc-scripts",
+  "version": "1.0.0",
+  "description": "Scripts for SSDCH Directus migration",
+  "type": "commonjs",
+  "scripts": {
+    "upload-logo": "node upload-logo.js",
+    "upload-all": "node upload-all-images.js"
+  },
+  "dependencies": {
+    "formdata-node": "^6.0.3"
+  }
+}

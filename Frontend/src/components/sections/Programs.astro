@@ -1,0 +1,365 @@
+---
+/**
+ * Programs.astro - Programs Section with Bento Grid
+ */
+import { getImageUrl } from '../../lib/directus';
+const base = import.meta.env.BASE_URL;
+
+const programs = [
+  {
+    id: 'bba',
+    title: 'BBA',
+    fullName: 'Bachelor of Business Administration',
+    description: 'Master the art of business management with specializations in Finance, HR, Marketing, and Retail Management.',
+    duration: '3 Years',
+    affiliation: 'Osmania University',
+    image: getImageUrl('images/hero/SSDCH-BBA.png', base),
+    href: `${base}business-administration/`,
+    badge: 'Popular',
+    features: ['Strategic Thinking', 'Leadership Skills', 'Financial Analysis', 'Marketing Strategies'],
+    gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)'
+  },
+  {
+    id: 'aiml',
+    title: 'B.Sc AI & ML',
+    fullName: 'Artificial Intelligence & Machine Learning',
+    description: 'Pioneer the future with cutting-edge training in AI systems, machine learning, and data analytics.',
+    duration: '3 Years',
+    affiliation: 'Osmania University',
+    image: getImageUrl('images/hero/SSDCH-BSC.png', base),
+    href: `${base}artificialintelligence-machine-learning/`,
+    badge: 'New',
+    features: ['Python & TensorFlow', 'Deep Learning', 'NLP', 'Cloud Computing'],
+    gradient: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)'
+  },
+  {
+    id: 'bcom',
+    title: 'B.Com Analytics',
+    fullName: 'Business Analytics',
+    description: 'Transform data into business insights with comprehensive training in analytics and visualization tools.',
+    duration: '3 Years',
+    affiliation: 'Osmania University (CBCS)',
+    image: getImageUrl('images/hero/SSDCH-BCOM.png', base),
+    href: `${base}bachelor-of-commerce-business-analytics/`,
+    features: ['Data Visualization', 'Power BI', 'R Programming', 'Big Data'],
+    gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+  }
+];
+---
+
+<section class="programs section" id="programs">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span>Academic Programs</span>
+      </div>
+      <h2 class="section-title">
+        Industry-Ready <span class="text-gradient">Undergraduate Programs</span>
+      </h2>
+      <p class="section-subtitle">
+        Choose from our cutting-edge programs designed to prepare you for tomorrow's challenges
+      </p>
+    </div>
+
+    <!-- Programs Grid -->
+    <div class="programs-grid">
+      {programs.map((program, index) => (
+        <article 
+          class={`program-card program-card-${index + 1}`} 
+          data-aos="fade-up" 
+          data-aos-delay={index * 150}
+        >
+          <!-- Image -->
+          <div class="program-image">
+            <img src={program.image} alt={program.title} loading="lazy" />
+            <div class="program-overlay"></div>
+            {program.badge && (
+              <span class="program-badge">{program.badge}</span>
+            )}
+          </div>
+
+          <!-- Content -->
+          <div class="program-content">
+            <div class="program-meta">
+              <span class="program-duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {program.duration}
+              </span>
+              <span class="program-affiliation">{program.affiliation}</span>
+            </div>
+
+            <h3 class="program-title">{program.title}</h3>
+            <p class="program-fullname">{program.fullName}</p>
+            <p class="program-description">{program.description}</p>
+
+            <!-- Features -->
+            <div class="program-features">
+              {program.features.map(feature => (
+                <span class="feature-tag">{feature}</span>
+              ))}
+            </div>
+
+            <!-- CTA -->
+            <a href={program.href} class="program-link">
+              <span>Learn More</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- View All -->
+    <div class="programs-cta" data-aos="fade-up">
+      <a href={`${base}undergraduate-programs/`} class="btn btn-outline">
+        <span>View All Programs</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .programs {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    position: relative;
+  }
+
+  /* Section Header */
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #d97706;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #64748b;
+    margin: 0;
+  }
+
+  /* Programs Grid */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .programs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .programs-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Program Card */
+  .program-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .program-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Image */
+  .program-image {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+  }
+
+  .program-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .program-card:hover .program-image img {
+    transform: scale(1.1);
+  }
+
+  .program-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.6) 100%);
+    opacity: 1;
+  }
+
+  .program-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 6px 14px;
+    background: white;
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Content */
+  .program-content {
+    padding: 20px;
+  }
+
+  .program-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .program-duration,
+  .program-affiliation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .program-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .program-fullname {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f59e0b;
+    margin-bottom: 12px;
+  }
+
+  .program-description {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  /* Features */
+  .program-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .feature-tag {
+    padding: 6px 12px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .program-card:hover .feature-tag {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+  }
+
+  /* Link */
+  .program-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: all 0.3s;
+  }
+
+  .program-link svg {
+    transition: transform 0.3s;
+  }
+
+  .program-link:hover {
+    color: #f59e0b;
+  }
+
+  .program-link:hover svg {
+    transform: translateX(5px);
+  }
+
+  /* CTA */
+  .programs-cta {
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #0f172a;
+    border: 2px solid #0f172a;
+  }
+
+  .btn-outline:hover {
+    background: #0f172a;
+    color: white;
+  }
+</style>

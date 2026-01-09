@@ -1,0 +1,248 @@
+---
+/**
+ * Testimonials.astro - Student Testimonials Section
+ */
+import { getImageUrl } from '../../lib/directus';
+const base = import.meta.env.BASE_URL;
+
+const testimonials = [
+  {
+    name: 'Priya Sharma',
+    program: 'BBA',
+    batch: '2023',
+    quote: 'SSDCH gave me the perfect foundation for my career. The faculty\'s industry experience and practical approach to learning prepared me for the corporate world.',
+    company: 'Deloitte',
+    image: getImageUrl('images/gallery/students-1.jpg', base)
+  },
+  {
+    name: 'Rahul Verma',
+    program: 'B.Sc AI & ML',
+    batch: '2024',
+    quote: 'The placement cell\'s dedication is unmatched. They helped me secure a position at a leading tech company even before graduation.',
+    company: 'TCS',
+    image: getImageUrl('images/students.jpg', base)
+  },
+  {
+    name: 'Sneha Reddy',
+    program: 'B.Com Analytics',
+    batch: '2023',
+    quote: 'The blend of commerce and analytics in B.Com BA gave me a unique edge. I\'m now working as a Business Analyst at a Big 4 firm.',
+    company: 'PwC',
+    image: getImageUrl('images/gallery/students-1.jpg', base)
+  }
+];
+---
+
+<section class="testimonials section" id="testimonials">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Success Stories</span>
+      </div>
+      <h2 class="section-title">
+        What Our <span class="text-gradient">Students Say</span>
+      </h2>
+      <p class="section-subtitle">
+        Hear from our alumni who have successfully launched their careers
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial, index) => (
+        <div 
+          class="testimonial-card" 
+          data-aos="fade-up" 
+          data-aos-delay={index * 150}
+        >
+          <!-- Quote Icon -->
+          <div class="quote-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+
+          <!-- Quote -->
+          <blockquote class="testimonial-quote">
+            "{testimonial.quote}"
+          </blockquote>
+
+          <!-- Author -->
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <img src={testimonial.image} alt={testimonial.name} />
+            </div>
+            <div class="author-info">
+              <h4 class="author-name">{testimonial.name}</h4>
+              <p class="author-meta">{testimonial.program}, {testimonial.batch}</p>
+              <p class="author-company">Now at {testimonial.company}</p>
+            </div>
+          </div>
+
+          <!-- Decoration -->
+          <div class="card-decoration"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Section Header */
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #64748b;
+    margin: 0;
+  }
+
+  /* Testimonials Grid */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    position: relative;
+    padding: 28px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+
+  .testimonial-card:hover .card-decoration {
+    opacity: 1;
+  }
+
+  .card-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .quote-icon {
+    color: rgba(245, 158, 11, 0.2);
+    margin-bottom: 12px;
+  }
+
+  .testimonial-quote {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: #475569;
+    font-style: italic;
+    margin: 0 0 20px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid #f59e0b;
+  }
+
+  .author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .author-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+  }
+
+  .author-meta {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .author-company {
+    font-size: 0.8125rem;
+    color: #f59e0b;
+    font-weight: 600;
+    margin: 4px 0 0;
+  }
+</style>

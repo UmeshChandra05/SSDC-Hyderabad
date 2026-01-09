@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <!-- Subtle diagonal lines -->
+    <pattern id="diagonals" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+    <!-- Geometric hexagon pattern -->
+    <pattern id="hexagons" width="60" height="52" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 15 L60 37 L30 52 L0 37 L0 15 Z" fill="none" stroke="rgba(223,187,0,0.08)" stroke-width="0.5"/>
+    </pattern>
+    <!-- Subtle dot grid -->
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1" fill="rgba(255,255,255,0.05)"/>
+    </pattern>
+    <!-- Radial gradient overlay -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(223,187,0,0.1)"/>
+      <stop offset="100%" stop-color="rgba(223,187,0,0)"/>
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#diagonals)"/>
+  <rect width="200" height="200" fill="url(#hexagons)"/>
+  <rect width="200" height="200" fill="url(#dots)"/>
+  <circle cx="100" cy="100" r="80" fill="url(#glow)"/>
+</svg>

@@ -1,0 +1,446 @@
+---
+/**
+ * Tribute to Founder Page - Modern Redesign
+ * Features: Hero, memorial profile card, elegant biography, dedication section
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<NewBaseLayout title="Tribute to our Founder - SSDCH" description="Tribute to Late Sri S.P. Sampathy, Founder of Siva Sivani Group of Institutions">
+  <PageHero 
+    title="Tribute To Our Founder" 
+    subtitle="Honoring the visionary who built an educational legacy"
+    breadcrumbs={[
+      { label: 'Home', href: base },
+      { label: 'Tribute to our Founder' }
+    ]} 
+    backgroundImage="images/campus/building-1.jpg"
+  />
+
+  <!-- Memorial Profile Card Section -->
+  <section class="profile-card-section">
+    <div class="container">
+      <div class="memorial-card" data-aos="fade-up">
+        <div class="memorial-image-wrapper">
+          <img 
+            src={getImageUrl('images/management/founder.png', base)} 
+            alt="Late Sri S.P. Sampathy - Founder"
+            class="memorial-image"
+          />
+          <div class="memorial-wreath">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+          </div>
+        </div>
+        <div class="memorial-info">
+          <h2 class="memorial-name">Late. Sri. S.P. Sampathy</h2>
+          <p class="memorial-title">Founder</p>
+          <p class="memorial-org">Siva Sivani Group of Institutions</p>
+          <p class="memorial-years">1961 – 2005</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Biography Section -->
+  <section class="biography-section section">
+    <div class="container">
+      <div class="biography-content" data-aos="fade-up">
+        <div class="biography-header">
+          <span class="section-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span>A Visionary's Journey</span>
+          </span>
+        </div>
+
+        <div class="biography-body">
+          <p class="lead-text">Late. Sri S.P. Sampathy, the founder of the Siva Sivani Group of Educational Institutions, was drawn towards imparting education by a twist of fate in 1961, when he started a school in a rented building in Sanathnagar.</p>
+
+          <p>The School was initially named The English Preparatory School and was later rechristened Siva Sivani Public School. With a paltry amount of money in his pocket, our illustrious Founder braved all odds to establish and leave behind an empire with several thousand pupils across the globe who are contributing their tiny bit towards the peace, progress and prosperity of the human society at large.</p>
+
+          <blockquote class="founder-quote">
+            <svg class="quote-icon" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z"/></svg>
+            <p>"Being the Founder of this group and having a major role to play in its growth, my personality and mind-set have become one with that of the institution."</p>
+            <cite>— Sri S.P. Sampathy</cite>
+          </blockquote>
+
+          <p>Sri S.P. Sampathy believed that teamwork is the backbone of the colossal success that he achieved and discipline is its most important ingredient. Our founder was a man with a vision and believed that nothing is impossible for those who think they can.</p>
+
+          <div class="legacy-timeline">
+            <h3>Building the Legacy</h3>
+            <div class="timeline-items">
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="timeline-year">1961</div>
+                <div class="timeline-content">
+                  <h4>The Beginning</h4>
+                  <p>Started The English Preparatory School in Sanathnagar, later renamed Siva Sivani Public School</p>
+                </div>
+              </div>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="150">
+                <div class="timeline-year">1992</div>
+                <div class="timeline-content">
+                  <h4>SSIM Established</h4>
+                  <p>Siva Sivani Institute of Management started with AICTE approval, pioneering paperless classrooms in 2002</p>
+                </div>
+              </div>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="timeline-year">2000</div>
+                <div class="timeline-content">
+                  <h4>SPS High School</h4>
+                  <p>Siva Sivani's SPS High School started, now with 1,800+ students</p>
+                </div>
+              </div>
+              <div class="timeline-item" data-aos="fade-up" data-aos-delay="250">
+                <div class="timeline-year">2003</div>
+                <div class="timeline-content">
+                  <h4>SSDC Kompally</h4>
+                  <p>Siva Sivani Degree College (Autonomous) started, affiliated to Osmania University</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p>Over a period of nearly six decades, Sri S.P. Sampathy and his organisation have contributed their mite towards making the Country and the World a better place to live in. There is no district in Telangana and Andhra Pradesh, no state in India and no Country in the World where the alumni of Siva Sivani have not made their presence felt.</p>
+
+          <p>There is no profession or sector from education to law, engineering to medicine, life sciences to social sciences, defence to business, Government to Private where the indelible stamp of Siva Sivani has not left its mark.</p>
+
+          <p>During his life time, Sri S.P. Sampathy held a lot of Honorary posts and was recipient of the Arch of Excellence Award presented by her Excellency Smt. Kumud Ben Joshi.</p>
+
+          <p class="in-memoriam">The saga of this noble soul came to an abrupt end on the 11th of February 2005.</p>
+
+          <p>The legacy left behind by Sri S.P. Sampathy, in striving for the cause of education, is unparalleled and a daunting task for his successors in office. It is probably one in millions of people who strive all their lives for a noble cause, build an organization worth millions of times than the initial capital invested, brave all odds and leave the material world with not an inch of land to call their own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedication Section -->
+  <section class="dedication-section">
+    <div class="container">
+      <div class="dedication-content" data-aos="zoom-in">
+        <div class="dedication-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <blockquote class="dedication-quote">
+          "We at Siva Sivani Group of Institutions dedicate ourselves to working towards the realization of the dreams of our dynamic Founder Late. Sri S.P. Sampathy."
+        </blockquote>
+        <div class="dedication-divider"></div>
+        <p class="dedication-tagline">Forever in our hearts, forever guiding our path.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="zoom-in">
+        <h2>Continue the Legacy</h2>
+        <p>Join SSDCH and be part of our founder's vision for excellence in education.</p>
+        <div class="cta-actions">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Apply Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href={`${base}about-us/`} class="btn btn-outline-light">
+            <span>About Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Memorial Profile Card Section */
+  .profile-card-section {
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 20px;
+  }
+
+  .memorial-card {
+    max-width: 550px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .memorial-image-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+  }
+
+  .memorial-image {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--secondary);
+  }
+
+  .memorial-wreath {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: 3px solid white;
+  }
+
+  .memorial-name {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .memorial-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-bottom: 4px;
+  }
+
+  .memorial-org {
+    font-size: 1rem;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+  }
+
+  .memorial-years {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    letter-spacing: 0.05em;
+  }
+
+  /* Biography Section */
+  .biography-section {
+    background: var(--gray-50);
+    padding: 80px 0;
+  }
+
+  .biography-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .biography-header {
+    padding: 32px 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  }
+
+  @media (max-width: 640px) {
+    .biography-header {
+      padding: 24px;
+    }
+  }
+
+  .biography-header .section-badge {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+
+  .biography-body {
+    padding: 48px;
+  }
+
+  @media (max-width: 640px) {
+    .biography-body {
+      padding: 32px 24px;
+    }
+  }
+
+  .biography-body .lead-text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--gray-700);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .biography-body p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+
+  .biography-body .in-memoriam {
+    font-style: italic;
+    color: var(--gray-500);
+    border-left: 4px solid var(--secondary);
+    padding-left: 20px;
+    margin: 32px 0;
+  }
+
+  /* Founder Quote */
+  .founder-quote {
+    background: linear-gradient(135deg, var(--gray-50) 0%, white 100%);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 32px 0;
+    position: relative;
+    border-left: 4px solid var(--secondary);
+  }
+
+  .founder-quote .quote-icon {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    color: var(--secondary);
+    opacity: 0.3;
+  }
+
+  .founder-quote p {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--gray-700);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    padding-left: 40px;
+  }
+
+  .founder-quote cite {
+    display: block;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--primary);
+    padding-left: 40px;
+  }
+
+  /* Legacy Timeline */
+  .legacy-timeline {
+    margin: 48px 0;
+    padding: 32px;
+    background: var(--gray-50);
+    border-radius: 16px;
+  }
+
+  .legacy-timeline h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .timeline-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .timeline-year {
+    flex-shrink: 0;
+    width: 72px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .timeline-content h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+
+  .timeline-content p {
+    font-size: 0.9375rem;
+    color: var(--gray-500);
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  /* Dedication Section */
+  .dedication-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 80px 0;
+  }
+
+  .dedication-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .dedication-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    color: white;
+  }
+
+  .dedication-quote {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: white;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 640px) {
+    .dedication-quote {
+      font-size: 1.125rem;
+    }
+  }
+
+  .dedication-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--secondary);
+    margin: 0 auto 24px;
+    border-radius: 2px;
+  }
+
+  .dedication-tagline {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+  }
+</style>
+

@@ -1,0 +1,465 @@
+---
+/**
+ * Event Gallery Page - Clean Modern Design
+ */
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const events = [
+  {
+    title: "SSDCH Orientation - Shikhar 2025",
+    description: "Welcome orientation event for new students joining our college family. An exciting start to their academic journey.",
+    image: getImageUrl('images/events/orientation-2025.jpg', base),
+    link: `${base}ssdch-orientation-shikhar-2025/`,
+    date: "January 2025",
+    category: "Orientation"
+  },
+  {
+    title: "SSDCH Inauguration Ceremony",
+    description: "The grand inauguration ceremony marking a new chapter in academic excellence at Siva Sivani Degree College.",
+    image: getImageUrl('images/events/inauguration.jpg', base),
+    link: `${base}ssdch-inauguration/`,
+    date: "December 2024",
+    category: "Ceremony"
+  }
+];
+
+const categories = [
+  { 
+    name: "Academic Events", 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+    count: "Coming Soon"
+  },
+  { 
+    name: "Cultural Celebrations", 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+    count: "Coming Soon"
+  },
+  { 
+    name: "Sports & Competitions", 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+    count: "Coming Soon"
+  },
+  { 
+    name: "National Days", 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>`,
+    count: "Coming Soon"
+  },
+  { 
+    name: "NSS Activities", 
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`,
+    count: "Coming Soon"
+  }
+];
+---
+
+<NewBaseLayout title="Event Gallery - SSDCH" description="SSDCH Event Gallery - Campus events, celebrations, and activities">
+  <PageHero 
+    title="Event Gallery"
+    subtitle="Capturing moments of excellence, celebration, and growth"
+    breadcrumbs={[
+      { label: "Home", href: base },
+      { label: "Event Gallery" }
+    ]}
+    backgroundImage="images/events/inauguration.jpg"
+  />
+
+  <!-- Featured Events Section -->
+  <section class="events-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Featured Events
+        </span>
+        <h2>Our Latest Events</h2>
+        <p>Explore our recent campus events and activities that showcase the vibrant life at SSDCH</p>
+      </div>
+
+      <div class="events-grid">
+        {events.map((event, i) => (
+          <a href={event.link} class="event-card" data-aos="fade-up" data-aos-delay={i * 100}>
+            <div class="event-image">
+              <img src={event.image} alt={event.title} loading="lazy" />
+              <div class="event-date">{event.date}</div>
+              <div class="event-category">{event.category}</div>
+            </div>
+            <div class="event-content">
+              <h3>{event.title}</h3>
+              <p>{event.description}</p>
+              <span class="view-link">
+                View Gallery
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Browse More
+        </span>
+        <h2>Event Categories</h2>
+        <p>Browse through our diverse range of campus activities and celebrations</p>
+      </div>
+
+      <div class="categories-grid">
+        {categories.map((category, i) => (
+          <div class="category-card" data-aos="fade-up" data-aos-delay={i * 50}>
+            <div class="category-icon" set:html={category.icon}></div>
+            <h4>{category.name}</h4>
+            <span class="category-count">{category.count}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="fade-up">
+        <h2>Want to Be Part of Our Events?</h2>
+        <p>Join SSDCH and become part of our vibrant campus community filled with exciting events and activities.</p>
+        <div class="cta-buttons">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn-primary">
+            Apply Now
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href={`${base}contact-us/`} class="btn-outline">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1a2162;
+    margin-bottom: 16px;
+  }
+
+  .section-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(26, 33, 98, 0.1), rgba(223, 187, 0, 0.1));
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a2162;
+    margin-bottom: 16px;
+  }
+
+  .section-badge.light {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+  }
+
+  /* Events Section */
+  .events-section {
+    padding: 80px 0;
+    background: #f8fafc;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    display: block;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
+    transition: all 0.4s ease;
+  }
+
+  .event-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .event-image {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+  }
+
+  .event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .event-card:hover .event-image img {
+    transform: scale(1.1);
+  }
+
+  .event-date {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 8px 16px;
+    background: #dfbb00;
+    color: #1a2162;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 50px;
+  }
+
+  .event-category {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    background: rgba(26, 33, 98, 0.9);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .event-content {
+    padding: 28px;
+  }
+
+  .event-content h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1a2162;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+  }
+
+  .event-card:hover .event-content h3 {
+    color: #dfbb00;
+  }
+
+  .event-content p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #dfbb00;
+    transition: all 0.3s ease;
+  }
+
+  .event-card:hover .view-link {
+    gap: 12px;
+  }
+
+  /* Categories Section */
+  .categories-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #1a2162 0%, #2a3a8a 100%);
+  }
+
+  .categories-section .section-header h2 {
+    color: white;
+  }
+
+  .categories-section .section-header p {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+  }
+
+  .category-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .category-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #dfbb00;
+    transform: translateY(-8px);
+  }
+
+  .category-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(223, 187, 0, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: #dfbb00;
+  }
+
+  .category-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .category-count {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 80px 0;
+    background: #f8fafc;
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1a2162;
+    margin-bottom: 16px;
+  }
+
+  .cta-content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 32px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #1a2162, #2a3a8a);
+    color: white;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(26, 33, 98, 0.4);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: transparent;
+    color: #1a2162;
+    font-weight: 700;
+    border-radius: 50px;
+    border: 2px solid #1a2162;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: #1a2162;
+    color: white;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .categories-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .events-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+    }
+
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-header h2 {
+      font-size: 1.75rem;
+    }
+
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-content h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>

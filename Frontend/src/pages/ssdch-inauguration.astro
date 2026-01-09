@@ -1,0 +1,136 @@
+---
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const highlights = [
+  { icon: `<svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>`, title: "Inauguration by Chief Guest", description: "Honored by the presence of distinguished personalities" },
+  { icon: `<svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>`, title: "Address by the President and CEO", description: "Vision and mission shared with the audience" },
+  { icon: `<svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>`, title: "Unveiling of College Vision", description: "A roadmap for academic excellence" },
+  { icon: `<svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`, title: "Cultural Performances", description: "Students showcased their talents" },
+  { icon: `<svg class="w-8 h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>`, title: "Blessing Ceremony", description: "Traditional lamp lighting ceremony" }
+];
+---
+
+<NewBaseLayout title="SSDCH Inauguration Ceremony - SSDCH" description="SSDCH Inauguration Ceremony - The grand inauguration event at Siva Sivani Degree College Hyderabad">
+  <PageHero 
+    title="SSDCH Inauguration Ceremony"
+    subtitle="A landmark event marking the beginning of a new era in academic excellence"
+    breadcrumbs={[
+      { label: "Home", href: base },
+      { label: "Event Gallery", href: `${base}event-gallery/` },
+      { label: "Inauguration Ceremony" }
+    ]}
+    backgroundImage="images/events/inauguration.jpg"
+  />
+
+  <!-- Featured Image Section -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="max-w-4xl mx-auto">
+        <div 
+          class="relative rounded-3xl overflow-hidden shadow-2xl"
+          data-aos="fade-up"
+        >
+          <img 
+            src={getImageUrl('images/events/inauguration.jpg', base)} 
+            alt="SSDCH Inauguration Ceremony"
+            class="w-full h-auto"
+          />
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-8">
+            <span class="inline-block px-4 py-2 bg-accent-500 text-white text-sm font-semibold rounded-full">
+              December 2024
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Description Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <span class="inline-block px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-semibold mb-4">
+            About The Event
+          </span>
+          <h2 class="text-4xl font-bold text-gray-900 mb-6">
+            <span class="text-gradient">SSDCH Inauguration</span> Ceremony
+          </h2>
+        </div>
+
+        <div class="prose prose-lg max-w-none" data-aos="fade-up" data-aos-delay="100">
+          <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+            <p class="text-gray-700 text-lg leading-relaxed mb-6">
+              The SSDCH Inauguration Ceremony was a <strong class="text-primary-700">landmark event</strong> in the history of Siva Sivani Degree College Hyderabad. This grand ceremony marked a significant milestone in the college's journey towards academic excellence.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed">
+              The inauguration was graced by <strong class="text-primary-700">distinguished guests, dignitaries, and members</strong> of the Siva Sivani Group of Institutions, who shared their vision for the future of education and the college's role in shaping young minds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <span class="inline-block px-4 py-2 bg-accent-100 text-accent-700 rounded-full text-sm font-semibold mb-4">
+          Key Moments
+        </span>
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">
+          Event <span class="text-gradient">Highlights</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        {highlights.map((item, index) => (
+          <div 
+            class="bg-white rounded-2xl p-8 text-center border border-gray-100 hover:border-primary-200 hover:shadow-md transition-all duration-300"
+            data-aos="fade-up"
+            data-aos-delay={index * 50}
+          >
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary-50 flex items-center justify-center" set:html={item.icon}></div>
+            <h4 class="text-lg font-semibold text-gray-900 mb-2">
+              {item.title}
+            </h4>
+            <p class="text-gray-600 text-sm leading-relaxed">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Gallery CTA -->
+  <section class="py-16 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900">
+    <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">
+        Explore More Events
+      </h2>
+      <a 
+        href={`${base}event-gallery/`}
+        class="inline-flex items-center gap-2 px-8 py-4 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-accent-500/30"
+      >
+        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+        Back to Event Gallery
+      </a>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-accent-500) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+</style>
+

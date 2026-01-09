@@ -1,0 +1,662 @@
+---
+import NewBaseLayout from '../layouts/NewBaseLayout.astro';
+import PageHero from '../components/common/PageHero.astro';
+import { getImageUrl } from '../lib/directus';
+
+const base = import.meta.env.BASE_URL;
+
+const programInfo = {
+  title: "Bachelor of Business Administration",
+  subtitle: "Build Your Foundation in Business Excellence",
+  duration: "3 Years (6 Semesters)",
+  eligibility: "10+2/Intermediate with CEC/MEC/MPC/Bi.PC/HEC",
+  affiliation: "Osmania University"
+};
+
+const highlights = [
+  "IT Foundation for digital business processes",
+  "Strong financial grounding for management roles",
+  "Data Analytics with Power BI and SPSS",
+  "Business Communication & Soft Skills",
+  "Industry Review Sessions with Experts",
+  "Employability Skills Training",
+  "Business Models and Industry Analysis",
+  "Mini Projects for Practical Exposure",
+  "Mentorship and Networking Opportunities"
+];
+
+const skills = [
+  "Strategic thinking and decision-making",
+  "Leadership and team management",
+  "Financial analysis and planning",
+  "Marketing strategies and brand management",
+  "Human resource management",
+  "Business analytics with Power BI and SPSS",
+  "Communication and presentation skills"
+];
+
+const stats = [
+  { value: "64", suffix: "+", label: "Years of Legacy" },
+  { value: "100", suffix: "%", label: "Placement Support" },
+  { value: "30", suffix: "+", label: "Expert Faculty" },
+  { value: "50", suffix: "+", label: "Industry Partners" }
+];
+---
+
+<NewBaseLayout title="BBA - Bachelor of Business Administration - SSDCH" description="BBA Program at SSDCH - Best BBA Colleges in Hyderabad">
+  <PageHero 
+    title={programInfo.title}
+    subtitle={programInfo.subtitle}
+    breadcrumbs={[
+      { label: "Home", href: base },
+      { label: "Programs", href: `${base}undergraduate-programs/` },
+      { label: "BBA", href: "#" }
+    ]}
+    backgroundImage={getImageUrl('images/campus/building-1.jpg', base)}
+  />
+
+  <!-- Program Overview -->
+  <section class="program-overview">
+    <div class="container">
+      <div class="overview-grid">
+        <div class="overview-content" data-aos="fade-right">
+          <span class="section-label">BBA Program</span>
+          <h2>Program Overview</h2>
+          <p>
+            The Bachelor of Business Administration (BBA) program at SSDC, recognized among the 
+            <strong>Best BBA Colleges in Hyderabad</strong>, offers a comprehensive foundation in 
+            Business Management. It is designed to equip students with essential knowledge, 
+            practical skills, and leadership abilities required to thrive in diverse industries.
+          </p>
+          <p>
+            Our program combines core business subjects with hands-on experience in modern 
+            analytics tools, preparing graduates for successful careers in management, 
+            entrepreneurship, and corporate leadership.
+          </p>
+        </div>
+        <div class="info-cards" data-aos="fade-left">
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <h3>Eligibility</h3>
+            <p>{programInfo.eligibility}</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3>Duration</h3>
+            <p>{programInfo.duration}</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </div>
+            <h3>Affiliation</h3>
+            <p>{programInfo.affiliation}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Highlights -->
+  <section class="program-highlights">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What You'll Learn</span>
+        <h2>Program Highlights</h2>
+      </div>
+      <div class="highlights-grid">
+        {highlights.map((item, i) => (
+          <div class="highlight-item" data-aos="fade-up" data-aos-delay={i * 50}>
+            <span class="highlight-number">{String(i + 1).padStart(2, '0')}</span>
+            <p>{item}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Skills -->
+  <section class="key-skills">
+    <div class="container">
+      <div class="skills-grid">
+        <div class="skills-content" data-aos="fade-right">
+          <span class="section-label">Career Ready</span>
+          <h2>Key Skills You'll Develop</h2>
+          <p>
+            Our BBA program is designed to equip you with a comprehensive skill set that 
+            employers value most in today's competitive business landscape.
+          </p>
+          <ul class="skills-list">
+            {skills.map((skill, i) => (
+              <li data-aos="fade-up" data-aos-delay={i * 50}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="skills-image" data-aos="fade-left">
+          <img 
+            src={getImageUrl('images/hero/SSDCH-BBA.png', base)}
+            alt="BBA Program at SSDCH"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-choose">
+    <div class="container">
+      <div class="why-content" data-aos="fade-up">
+        <span class="section-label section-label-light">Why SSDCH?</span>
+        <h2>What Makes Our BBA Program Stand Out</h2>
+        <p>
+          The BBA program at Siva Sivani Degree College stands out for its perfect blend of 
+          academic excellence and real-world relevance. Designed to meet the changing needs 
+          of the business world, the curriculum combines core subjects like finance, marketing, 
+          human resource management, and entrepreneurship with practical exposure to tools 
+          such as Microsoft Power BI and SPSS.
+        </p>
+        <p>
+          Beyond the classroom, the program includes project-based learning, industry review 
+          sessions, and focused training in communication and employability skills. Mini projects, 
+          expert-led workshops, and mentorship opportunities prepare students to confidently 
+          navigate today's competitive job market or pursue their own entrepreneurial ventures.
+        </p>
+      </div>
+      <div class="stats-grid">
+        {stats.map((stat, i) => (
+          <div class="stat-card" data-aos="zoom-in" data-aos-delay={i * 100}>
+            <span class="stat-value">
+              <span class="counter" data-target={stat.value} data-suffix={stat.suffix}>0</span>
+            </span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content" data-aos="fade-up">
+        <h2>Ready to Start Your Journey?</h2>
+        <p>Join SSDCH's BBA program and build a strong foundation for your business career.</p>
+        <div class="cta-buttons">
+          <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="btn-primary">
+            Apply Now
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a href={`${base}contact-us/`} class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</NewBaseLayout>
+
+<style>
+  /* Base Section Styles */
+  section {
+    padding: 80px 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #eef2ff;
+    color: #1e3a5f;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+
+  .section-label-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  /* Program Overview */
+  .program-overview {
+    background: #fff;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .overview-content h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 24px 0;
+  }
+
+  .overview-content p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 16px;
+  }
+
+  .overview-content strong {
+    color: #1e3a5f;
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+  }
+
+  .info-card:hover {
+    border-color: #1e3a5f;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .info-icon {
+    width: 48px;
+    height: 48px;
+    background: #1e3a5f;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+  }
+
+  .info-card p {
+    font-size: 0.9375rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Program Highlights */
+  .program-highlights {
+    background: #f8fafc;
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+  }
+
+  .highlight-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: #f59e0b;
+  }
+
+  .highlight-number {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f59e0b;
+    flex-shrink: 0;
+  }
+
+  .highlight-item p {
+    font-size: 0.9375rem;
+    color: #334155;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Key Skills */
+  .key-skills {
+    background: #fff;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .skills-content h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 16px 0;
+  }
+
+  .skills-content > p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 32px;
+  }
+
+  .skills-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .skills-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .skills-list li:hover {
+    background: #eef2ff;
+  }
+
+  .skills-list li svg {
+    color: #10b981;
+    flex-shrink: 0;
+  }
+
+  .skills-list li span {
+    font-size: 0.9375rem;
+    color: #334155;
+    font-weight: 500;
+  }
+
+  .skills-image {
+    position: relative;
+  }
+
+  .skills-image::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+    border-radius: 24px;
+    transform: rotate(3deg);
+    z-index: 0;
+  }
+
+  .skills-image img {
+    position: relative;
+    width: 100%;
+    border-radius: 24px;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+  }
+
+  /* Why Choose */
+  .why-choose {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+  }
+
+  .why-content {
+    max-width: 800px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  .why-content h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 24px 0;
+  }
+
+  .why-content p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 16px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 32px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px 0;
+  }
+
+  .cta-content p {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 32px;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .overview-grid,
+    .skills-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .highlights-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    section {
+      padding: 60px 0;
+    }
+
+    .section-header h2,
+    .overview-content h2,
+    .skills-content h2,
+    .why-content h2,
+    .cta-content h2 {
+      font-size: 1.75rem;
+    }
+
+    .highlights-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+    }
+
+    .skills-image::before {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function animateCounter(element: HTMLElement) {
+    const target = parseInt(element.dataset.target || '0');
+    const prefix = element.dataset.prefix || '';
+    const suffix = element.dataset.suffix || '';
+    const duration = 2000;
+    let current = 0;
+    const increment = target / (duration / 16);
+
+    const updateCounter = () => {
+      current += increment;
+      if (current < target) {
+        element.textContent = prefix + Math.floor(current) + suffix;
+        requestAnimationFrame(updateCounter);
+      } else {
+        element.textContent = prefix + target + suffix;
+      }
+    };
+    updateCounter();
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target as HTMLElement;
+        if (!counter.classList.contains('counted')) {
+          counter.classList.add('counted');
+          animateCounter(counter);
+        }
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.counter').forEach(counter => {
+    counterObserver.observe(counter);
+  });
+</script>

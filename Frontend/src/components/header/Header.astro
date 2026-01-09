@@ -1,0 +1,609 @@
+---
+/**
+ * Header.astro - Modern Glassmorphism Navigation
+ * Features: Sticky, transparent on top, glass effect on scroll
+ */
+import { getImageUrl } from '../../lib/directus';
+const base = import.meta.env.BASE_URL;
+const logoUrl = getImageUrl('images/logo-light.png', base);
+
+const navItems = [
+  { label: 'Home', href: base },
+  { 
+    label: 'About', 
+    href: `${base}about-us/`,
+    children: [
+      { label: 'About SSDCH', href: `${base}about-us/` },
+      { label: 'Our Founder', href: `${base}tribute-to-our-founder/` },
+      { label: "President's Message", href: `${base}president-message/` },
+      { label: "Vice President", href: `${base}vice-president/` },
+      { label: 'Associate VP', href: `${base}associate-vice-president-message/` },
+    ]
+  },
+  { 
+    label: 'Programs', 
+    href: `${base}undergraduate-programs/`,
+    children: [
+      { label: 'BBA', href: `${base}business-administration/`, badge: 'Popular' },
+      { label: 'B.Sc AI & ML', href: `${base}artificialintelligence-machine-learning/`, badge: 'New' },
+      { label: 'B.Com Analytics', href: `${base}bachelor-of-commerce-business-analytics/` },
+    ]
+  },
+  { 
+    label: 'Campus', 
+    href: '#',
+    children: [
+      { label: 'Buildings & Classrooms', href: `${base}buildings-classrooms/` },
+      { label: 'Computer Labs', href: `${base}computer-lab/` },
+      { label: 'Library', href: `${base}librarys/` },
+      { label: 'Cafeteria', href: `${base}cafeteria/` },
+      { label: 'Gallery', href: `${base}event-gallery/` },
+    ]
+  },
+  { label: 'Placements', href: `${base}placements/` },
+  { label: 'Contact', href: `${base}contact-us/` },
+];
+---
+
+<header class="header" id="header">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="top-bar-left">
+          <a href="tel:+918977728995" class="top-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+91 8977728995</span>
+          </a>
+          <a href="mailto:infossdchyderabad@ssdc.ac.in" class="top-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span class="hide-mobile">infossdchyderabad@ssdc.ac.in</span>
+          </a>
+        </div>
+        <div class="top-bar-right">
+          <div class="social-links">
+            <a href="https://www.facebook.com/sivasivaniofficial/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/ssdc_hyd/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/siva-sivani-degree-college/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@SivaSivaniGroup" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <!-- Logo -->
+        <a href={base} class="logo">
+          <img src={logoUrl} alt="SSDCH" width="160" height="50" />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="nav-menu">
+          {navItems.map((item) => (
+            <li class={item.children ? 'has-dropdown' : ''}>
+              <a href={item.href} class="nav-link">
+                {item.label}
+                {item.children && (
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                )}
+              </a>
+              {item.children && (
+                <div class="dropdown">
+                  <ul class="dropdown-menu">
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={child.href} class="dropdown-link">
+                          {child.label}
+                          {child.badge && <span class="nav-badge">{child.badge}</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <!-- CTA Button -->
+        <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="nav-cta">
+          <span>Apply Now</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <ul class="mobile-menu">
+        {navItems.map((item) => (
+          <li class={item.children ? 'has-submenu' : ''}>
+            <a href={item.href} class="mobile-link">
+              {item.label}
+              {item.children && (
+                <button class="submenu-toggle" aria-label="Toggle submenu">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+              )}
+            </a>
+            {item.children && (
+              <ul class="mobile-submenu">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href}>
+                      {child.label}
+                      {child.badge && <span class="nav-badge">{child.badge}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href="https://admissions.ssdchyderabad.in/" target="_blank" rel="noopener" class="mobile-cta">
+        Apply Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .header.scrolled {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .header.scrolled .top-bar {
+    height: 0;
+    padding: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 8px 0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .top-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-bar-left {
+    display: flex;
+    gap: 24px;
+  }
+
+  .top-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8125rem;
+    transition: color 0.2s;
+  }
+
+  .top-link:hover {
+    color: #f59e0b;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Navbar */
+  .navbar {
+    padding: 16px 0;
+    transition: padding 0.3s;
+  }
+
+  .header.scrolled .navbar {
+    padding: 12px 0;
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .logo img {
+    height: 50px;
+    width: auto;
+    transition: all 0.3s;
+  }
+
+  .header.scrolled .logo img {
+    height: 44px;
+  }
+
+  /* Nav Menu */
+  .nav-menu {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-menu {
+      display: flex;
+    }
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover {
+    color: #f59e0b;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-link svg {
+    transition: transform 0.2s;
+  }
+
+  .has-dropdown:hover .nav-link svg {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown */
+  .has-dropdown {
+    position: relative;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .has-dropdown:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-menu {
+    min-width: 220px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    list-style: none;
+    margin: 0;
+  }
+
+  .dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    color: #334155;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+
+  .dropdown-link:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+  }
+
+  .nav-badge {
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #f59e0b;
+    color: #0f172a;
+    border-radius: 20px;
+  }
+
+  /* CTA Button */
+  .nav-cta {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color: #0f172a;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+  }
+
+  @media (min-width: 1024px) {
+    .nav-cta {
+      display: flex;
+    }
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(245, 158, 11, 0.4);
+  }
+
+  /* Mobile Toggle */
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-toggle {
+      display: none;
+    }
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 20px;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-toggle.active .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-toggle.active .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-toggle.active .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Mobile Navigation */
+  .mobile-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 999;
+    padding-top: 100px;
+    overflow-y: auto;
+  }
+
+  .mobile-nav.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-inner {
+    padding: 24px;
+  }
+
+  .mobile-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .submenu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .has-submenu.active .submenu-toggle {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+  }
+
+  .has-submenu.active .submenu-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .mobile-submenu {
+    display: none;
+    padding: 8px 0 8px 16px;
+    list-style: none;
+    margin: 0;
+  }
+
+  .has-submenu.active .mobile-submenu {
+    display: block;
+  }
+
+  .mobile-submenu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+  }
+
+  .mobile-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+  }
+
+  /* Hide on mobile */
+  @media (max-width: 640px) {
+    .hide-mobile {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    
+    if (currentScroll > 50) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+    
+    lastScroll = currentScroll;
+  });
+
+  // Mobile menu toggle
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileNav = document.getElementById('mobileNav');
+
+  mobileToggle?.addEventListener('click', () => {
+    mobileToggle.classList.toggle('active');
+    mobileNav?.classList.toggle('active');
+    document.body.style.overflow = mobileNav?.classList.contains('active') ? 'hidden' : '';
+  });
+
+  // Submenu toggles
+  const submenuToggles = document.querySelectorAll('.submenu-toggle');
+  submenuToggles.forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const parent = toggle.closest('.has-submenu');
+      parent?.classList.toggle('active');
+    });
+  });
+
+  // Close mobile menu on link click
+  const mobileLinks = document.querySelectorAll('.mobile-nav a:not(.submenu-toggle)');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileToggle?.classList.remove('active');
+      mobileNav?.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

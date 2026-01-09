@@ -1,0 +1,261 @@
+---
+/**
+ * Partners.astro - Partners/Recruiters Carousel Section
+ * Single carousel with stats row
+ */
+import { getImageUrl } from '../../lib/directus';
+const base = import.meta.env.BASE_URL;
+
+// All partners combined
+const partners = [
+  'virtusa', 'wipro', 'tcs', 'amazon', 'deloitte', 'genpact',
+  'hcl', 'tech-mahindra', 'globallogic', 'concentrix', 'icici', 
+  'kotak', 'sbi-life', 'kfintech', 'adp', 'firstsource', 'phonepe', 
+  'zomato', 'decathlon', 'sutherland', 'airtel', 'dupont'
+];
+---
+
+<section class="partners section" id="partners">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Our Recruiters</span>
+      </div>
+      <h2 class="section-title">
+        Trusted by <span class="text-gradient">50+ Industry Leaders</span>
+      </h2>
+      <p class="section-subtitle">
+        Our students are placed at top companies across IT, Finance, Retail & more
+      </p>
+    </div>
+
+    <!-- Partners Carousel -->
+    <div class="partners-wrapper" data-aos="fade-up" data-aos-delay="100">
+      <div class="partners-track">
+        {[...partners, ...partners].map((partner) => (
+          <div class="partner-item">
+            <img 
+              src={getImageUrl(`images/partners/${partner}.png`, base)} 
+              alt={partner} 
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="partners-stats" data-aos="fade-up" data-aos-delay="200">
+      <div class="partner-stat">
+        <span class="stat-number">600+</span>
+        <span class="stat-label">Placement Offers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="partner-stat">
+        <span class="stat-number">₹12 LPA</span>
+        <span class="stat-label">Highest Package</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="partner-stat">
+        <span class="stat-number">₹6 LPA</span>
+        <span class="stat-label">Average Package</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="partner-stat">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Placement Rate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    overflow: hidden;
+    padding: 48px 0 56px;
+  }
+
+  /* Section Header */
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #d97706;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+  }
+
+  /* Partners Carousel */
+  .partners-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 16px 0;
+  }
+
+  .partners-wrapper::before,
+  .partners-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .partners-wrapper::before {
+    left: 0;
+    background: linear-gradient(90deg, #ffffff 0%, transparent 100%);
+  }
+
+  .partners-wrapper::after {
+    right: 0;
+    background: linear-gradient(-90deg, #ffffff 0%, transparent 100%);
+  }
+
+  .partners-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+  }
+
+  .partners-track {
+    animation: scroll-carousel 30s linear infinite;
+  }
+
+  .partners-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-carousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .partner-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 80px;
+    padding: 16px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+  }
+
+  .partner-item:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: #e2e8f0;
+  }
+
+  .partner-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.5;
+    transition: all 0.3s ease;
+  }
+
+  .partner-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  /* Stats Row */
+  .partners-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    margin-top: 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+  }
+
+  @media (min-width: 768px) {
+    .partners-stats {
+      gap: 40px;
+    }
+  }
+
+  .partner-stat {
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .stat-number {
+    display: block;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .stat-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: #e2e8f0;
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .stat-divider {
+      display: block;
+    }
+  }
+</style>

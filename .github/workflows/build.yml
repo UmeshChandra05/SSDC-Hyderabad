@@ -1,0 +1,44 @@
+name: Build SSDCH
+
+on:
+  # Runs on pushes to main branch
+  push:
+    branches: [main]
+  # Runs on pull requests to main
+  pull_request:
+    branches: [main]
+  # Allows manual trigger from Actions tab
+  workflow_dispatch:
+
+env:
+  BUILD_PATH: "Frontend"
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: ${{ env.BUILD_PATH }}
+
+      - name: Build Astro site
+        run: npm run build
+        working-directory: ${{ env.BUILD_PATH }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssdch-build
+          path: ${{ env.BUILD_PATH }}/dist
+          retention-days: 7
